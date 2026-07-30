@@ -1,0 +1,45 @@
+# Docker Compose — Restore mode (database + API only, no inference)
+# Run: docker compose -f docker/docker-compose.restore.yml up -d
+# Use after pipeline is complete and inference containers are destroyed.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: media_intelligence
+      POSTGRES_USER: media_intel
+      POSTGRES_PASSWORD: media_intel_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U media_intel -d media_intelligence"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: api
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    environment:
+      - DOCKER_ENV=1
+      - MEDIA_INTEL_DB_PASSWORD=media_intel_dev
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - artifacts_data:/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+  artifacts_data:
+    driver: local

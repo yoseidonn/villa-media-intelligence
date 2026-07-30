@@ -1,0 +1,21 @@
+# Database Configuration
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "media_intelligence"
+  user: "media_intel"
+  password: "media_intel_dev"    # Override via MEDIA_INTEL_DB_PASSWORD env var
+
+  # Connection pool
+  pool_size: 10
+  max_overflow: 20
+  pool_timeout: 30
+
+  # pgvector
+  vector_dimensions: 768
+  vector_index_type: "exact"     # "exact" for <10K vectors, "ivfflat" or "hnsw" for scale
+
+docker:
+  host: "postgres"
+  port: 5432

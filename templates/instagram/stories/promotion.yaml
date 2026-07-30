@@ -1,0 +1,39 @@
+# Booking Promotion Story Template
+
+name: "Promotion Story"
+format: "1080x1920"
+slides: 1
+
+slide_1:
+  layout: "cta_overlay"
+  image_position: "cover"
+  overlay: "gradient_bottom"
+  text_elements:
+    - content: "Special Offer"
+      font: "Inter Bold"
+      size: 20
+      position: [540, 1350]
+      color: "#C9A96E"
+      align: "center"
+    - content: "{villa_name}"
+      font: "Playfair Display Bold"
+      size: 48
+      position: [540, 1400]
+      color: "#FFFFFF"
+      align: "center"
+    - content: "{subtitle}"
+      font: "Inter Regular"
+      size: 22
+      position: [540, 1470]
+      color: "#FFFFFFCC"
+      align: "center"
+    - content: "{cta}"
+      font: "Inter Bold"
+      size: 28
+      position: [540, 1740]
+      color: "#FFFFFF"
+      align: "center"
+  logo:
+    position: [960, 60]
+    size: [70, 70]
+    opacity: 0.9

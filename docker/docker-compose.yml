@@ -1,0 +1,87 @@
+# Docker Compose — Full pipeline with inference
+# Run: docker compose -f docker/docker-compose.yml up -d
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: media_intelligence
+      POSTGRES_USER: media_intel
+      POSTGRES_PASSWORD: media_intel_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U media_intel -d media_intelligence"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  init:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: python -m scripts.download_models
+    environment:
+      - DOCKER_ENV=1
+      - HF_HOME=/models
+    volumes:
+      - model_cache:/models
+    restart: "no"
+
+  pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: python -m pipeline.orchestrator --full
+    environment:
+      - DOCKER_ENV=1
+      - MEDIA_INTEL_DB_PASSWORD=media_intel_dev
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+    volumes:
+      - model_cache:/models
+      - media_data:/media:ro
+      - artifacts_data:/artifacts
+      - ../logs:/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      init:
+        condition: service_completed_successfully
+    restart: "no"
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000
+    environment:
+      - DOCKER_ENV=1
+      - MEDIA_INTEL_DB_PASSWORD=media_intel_dev
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - model_cache:/models
+      - artifacts_data:/artifacts
+      - media_data:/media:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:     # Database — SURVIVES teardown
+    driver: local
+  model_cache:       # Model weights — can be rebuilt
+    driver: local
+  artifacts_data:    # Generated artifacts — SURVIVES teardown
+    driver: local
+  media_data:        # Original media — bind mount, read-only
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/yusuf/Software/villa-images

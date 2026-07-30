@@ -1,0 +1,34 @@
+# Feature Highlight Story Template
+# 9:16 vertical story format
+
+name: "Feature Story"
+format: "1080x1920"
+slides: 1
+
+slide_1:
+  layout: "image_top_text_bottom"
+  image_position: "cover"
+  overlay: "gradient_bottom"
+  text_elements:
+    - content: "{villa_name}"
+      font: "Playfair Display Bold"
+      size: 52
+      position: [540, 1400]
+      color: "#FFFFFF"
+      align: "center"
+    - content: "{subtitle}"
+      font: "Inter Regular"
+      size: 24
+      position: [540, 1470]
+      color: "#FFFFFFCC"
+      align: "center"
+    - content: "{cta}"
+      font: "Inter Bold"
+      size: 28
+      position: [540, 1750]
+      color: "#FFFFFF"
+      align: "center"
+  logo:
+    position: [960, 60]
+    size: [70, 70]
+    opacity: 0.9

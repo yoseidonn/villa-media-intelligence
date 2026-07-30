@@ -1,0 +1,44 @@
+# Pipeline Configuration
+# All paths relative to project root unless absolute
+
+pipeline:
+  # Worker configuration
+  workers: 4                    # Number of ProcessPoolExecutor workers
+  batch_size_quality: 64        # Images per batch for OpenCV quality
+  batch_size_embedding: 32      # Images per batch for SigLIP embeddings
+  batch_size_caption: 1         # Images per batch for Florence-2 (1 = one at a time)
+
+  # Selective captioning thresholds
+  captioning:
+    hero_score_threshold: 0.5    # Process captioning if hero_score > this
+    cover_prob_threshold: 0.3    # Process captioning if cover_prob > this
+    max_captioned_per_villa: 30  # Cap captions per villa to control time
+
+  # Retry
+  max_retries: 3
+  retry_delay_seconds: 5
+
+  # Checkpoint
+  checkpoint_path: "artifacts/checkpoint.db"
+
+  # Progress
+  progress_path: "artifacts/progress.json"
+
+paths:
+  media_root: "/home/yusuf/Software/villa-images"
+  artifact_dir: "artifacts"
+  model_cache: "cache/models"
+  output:
+    carousels: "artifacts/carousels"
+    reels: "artifacts/reels"
+    stories: "artifacts/stories"
+    thumbnails: "artifacts/thumbnails"
+    campaigns: "artifacts/campaigns"
+    exports: "artifacts/exports"
+
+processing:
+  skip_duplicates: true
+  skip_kucuk_subdirs: true       # Skip resized copies
+  skip_output_subdirs: true      # Skip batch export copies
+  resize_full_res: true           # Resize > 4000px images to 2048px for inference
+  max_inference_dimension: 2048

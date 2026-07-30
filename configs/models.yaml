@@ -1,0 +1,71 @@
+# Model Configuration — Local GPU (GTX 1650 4GB)
+
+embedding:
+  provider: "clip-vit-b32"
+  model_id: "sentence-transformers/clip-ViT-B-32"
+  dimensions: 512
+  device: "cuda"
+  batch_size: 64
+
+captioning:
+  provider: "florence2"
+  model_id: "microsoft/Florence-2-base"
+  task: "<DETAILED_CAPTION>"
+  max_new_tokens: 256
+  device: "cuda"
+  # Note: Florence-2 ~1.3GB VRAM, fits in 4GB GPU
+
+zero_shot:
+  model: "siglip"                # Uses same model as embedding
+  room_types:
+    - "Exterior"
+    - "Pool Area"
+    - "Living Room"
+    - "Kitchen"
+    - "Dining Room"
+    - "Bedroom"
+    - "Bathroom"
+    - "Terrace"
+    - "Garden"
+    - "Balcony"
+    - "Sea View"
+    - "Mountain View"
+    - "Aerial View"
+    - "Amenities"
+    - "Unknown"
+  amenities:
+    - "Infinity Pool"
+    - "Private Pool"
+    - "Jacuzzi"
+    - "Sauna"
+    - "Gym"
+    - "BBQ Area"
+    - "Fireplace"
+    - "Outdoor Dining"
+    - "Sun Loungers"
+    - "Pergola"
+    - "Outdoor Shower"
+    - "Tennis Court"
+    - "Home Cinema"
+    - "Wine Cellar"
+  views:
+    - "Sea View"
+    - "Mountain View"
+    - "Garden View"
+    - "City View"
+    - "Panoramic View"
+  special:
+    - "Golden Hour"
+    - "Blue Hour"
+    - "Night Shot"
+    - "Drone Shot"
+    - "Interior"
+    - "Exterior"
+
+campaign:
+  provider: "deepseek"
+  model: "deepseek-chat"
+  api_key_env: "DEEPSEEK_API_KEY"
+  fallback_provider: "ollama"
+  fallback_model: "llama3.1:8b"
+  fallback_url: "http://localhost:11434"

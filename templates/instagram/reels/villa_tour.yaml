@@ -1,0 +1,57 @@
+# Villa Tour Reel Template
+# 9:16 vertical video, 15-30 seconds
+
+name: "Villa Tour Reel"
+format: "1080x1920"
+duration: 30
+
+# Image sequence — 10 images × 3 seconds each
+sequence:
+  - room_type: "Exterior"
+    duration: 4.0
+    effect: "ken_burns"
+  - room_type: "Pool Area"
+    duration: 3.0
+    effect: "ken_burns"
+  - room_type: "Sea View"
+    duration: 3.0
+    effect: "ken_burns"
+  - room_type: "Living Room"
+    duration: 3.0
+    effect: "ken_burns"
+  - room_type: "Kitchen"
+    duration: 2.5
+    effect: "ken_burns"
+  - room_type: "Dining Room"
+    duration: 2.5
+    effect: "ken_burns"
+  - room_type: "Bedroom"
+    duration: 3.0
+    effect: "ken_burns"
+  - room_type: "Terrace"
+    duration: 3.0
+    effect: "ken_burns"
+  - room_type: "Garden"
+    duration: 3.0
+    effect: "ken_burns"
+  - room_type: "Exterior"
+    duration: 3.0
+    effect: "ken_burns"
+
+text_overlay:
+  opening:
+    text: "{villa_name}"
+    duration: 3.0
+    position: "center"
+    font_size: 56
+    animation: "fade_in"
+
+  closing:
+    text: "Book Now → Link in Bio"
+    duration: 2.0
+    position: "bottom"
+    font_size: 32
+    animation: "slide_up"
+
+transition: "fade"
+music_mood: "luxury_ambient"  # Placeholder — add audio file path later

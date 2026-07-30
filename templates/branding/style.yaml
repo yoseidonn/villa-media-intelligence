@@ -1,0 +1,43 @@
+# Brand Style Configuration
+
+typography:
+  display: "Playfair Display"     # For villa names, main titles
+  body: "Inter"                   # For captions, body text
+  accent: "Playfair Display"      # For CTAs, accents
+
+  sizes:
+    hero: 56                       # Main title on covers
+    title: 48                      # Slide titles
+    subtitle: 28                   # Subtitles
+    body: 24                       # Body text
+    caption: 18                    # Small captions
+    cta: 28                        # Call to action
+
+  weights:
+    light: 300
+    regular: 400
+    semibold: 600
+    bold: 700
+
+spacing:
+  margin: 40                      # Standard margin from edges
+  gutter: 20                      # Between elements
+  logo_margin: 40                 # Logo from edges
+  text_bar_height_ratio: 0.20     # Bottom text bar as fraction of height
+
+overlays:
+  gradient_intensity: 0.5         # Default gradient intensity
+  text_bar_opacity: 0.6           # Semi-transparent text bar
+  logo_opacity: 0.9               # Logo opacity on images
+
+platforms:
+  instagram:
+    carousel: "1080x1080"         # 1:1 square
+    portrait: "1080x1350"         # 4:5 portrait
+    story: "1080x1920"            # 9:16 vertical
+    reel: "1080x1920"             # 9:16 vertical (same as story)
+
+image_quality:
+  jpeg_quality: 92
+  png_compression: 6
+  progressive: true

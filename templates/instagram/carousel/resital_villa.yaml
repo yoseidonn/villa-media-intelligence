@@ -1,0 +1,73 @@
+# Resital Villa — Turkish Carousel Template
+# Branded for resitalvilla.com | Instagram: @rg.resitalvilla
+# 10 slides, 1080x1080, navy + gold palette
+
+name: "Resital Villa Kiralama"
+format: "1080x1080"
+slides: 10
+
+# Slide 1: Kapak — Marka ve slogan
+slide_1:
+  layout: "full_bleed"
+  image_position: "center"
+  overlay: "gradient_bottom"
+  text_elements:
+    - content: "Kalkan'da"
+      font: "Inter Bold"
+      size: 64
+      position: [60, 860]
+      color: "#FFFFFF"
+    - content: "Güvenilir Villa Kiralama"
+      font: "Inter Regular"
+      size: 26
+      position: [60, 935]
+      color: "#FFFFFFCC"
+  logo:
+    position: [980, 60]
+    size: [80, 80]
+    opacity: 0.9
+
+# Slides 2-9: Görseller — temiz, yazısız
+slide_2_9:
+  layout: "full_bleed"
+  image_position: "center"
+  overlay: null
+  text_elements: []
+  logo:
+    position: [1000, 20]
+    size: [55, 55]
+    opacity: 0.4
+
+# Slide 10: CTA — Rezervasyon
+slide_10:
+  layout: "cta_centered"
+  background: "brand_gradient"
+  text_elements:
+    - content: "Hayalinizdeki Tatil"
+      font: "Inter Bold"
+      size: 46
+      position: [540, 430]
+      color: "#FFFFFF"
+      align: "center"
+    - content: "Kalkan'da Sizi Bekliyor"
+      font: "Inter Regular"
+      size: 26
+      position: [540, 495]
+      color: "#FFFFFFCC"
+      align: "center"
+    - content: "+90 532 585 20 30"
+      font: "Inter Bold"
+      size: 22
+      position: [540, 555]
+      color: "#C9A96E"
+      align: "center"
+    - content: "Rezervasyon → Link Bio'da"
+      font: "Inter Bold"
+      size: 22
+      position: [540, 600]
+      color: "#FFFFFF"
+      align: "center"
+  logo:
+    position: [500, 780]
+    size: [70, 70]
+    opacity: 0.9

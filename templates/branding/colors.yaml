@@ -1,0 +1,16 @@
+# Resital Villa Brand Colors
+# Based on resitalvilla.com — navy/gold luxury palette
+
+palette:
+  primary: "#0A1628"       # Deep navy (Resital brand dark)
+  secondary: "#122540"     # Medium navy
+  accent: "#C9A96E"        # Gold accent
+  accent_light: "#E8D5B7"  # Light gold
+  text_light: "#FFFFFF"    # White
+  text_dark: "#0A1628"     # Dark
+  text_muted: "#FFFFFFCC"  # White at 80% opacity
+  gradient_start: "#0A1628"
+  gradient_end: "#1A3A5C"
+  overlay_dark: "#000000"
+  cta_bg: "#C9A96E"
+  cta_text: "#0A1628"

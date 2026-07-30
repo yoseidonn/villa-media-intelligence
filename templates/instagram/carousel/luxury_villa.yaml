@@ -1,0 +1,71 @@
+# Luxury Villa Carousel Template
+# 10-slide Instagram carousel for villa showcases
+
+name: "Luxury Villa Showcase"
+format: "1080x1080"
+slides: 10
+
+# ── Slide 1: Cover / Hero ────────────────────────────────────────────
+slide_1:
+  layout: "full_bleed"
+  image_position: "center"
+  overlay: "gradient_bottom"
+  text_elements:
+    - content: "{villa_name}"
+      font: "Playfair Display Bold"
+      size: 48
+      position: [60, 880]
+      color: "#FFFFFF"
+    - content: "{villa_location}"
+      font: "Inter Regular"
+      size: 24
+      position: [60, 940]
+      color: "#FFFFFFCC"
+  logo:
+    position: [980, 60]
+    size: [80, 80]
+    opacity: 0.9
+
+# ── Slides 2-9: Feature Showcase ─────────────────────────────────────
+slide_2_9:
+  layout: "image_dominant"
+  image_position: "cover"
+  overlay: null
+  text_elements:
+    - content: "{feature_name}"
+      font: "Inter SemiBold"
+      size: 28
+      position: [40, 960]
+      color: "#FFFFFF"
+  logo:
+    position: [1000, 20]
+    size: [60, 60]
+    opacity: 0.7
+
+# ── Slide 10: CTA ────────────────────────────────────────────────────
+slide_10:
+  layout: "cta_centered"
+  background: "brand_gradient"
+  text_elements:
+    - content: "Book Your Stay"
+      font: "Playfair Display Bold"
+      size: 56
+      position: [540, 460]
+      color: "#FFFFFF"
+      align: "center"
+    - content: "{villa_name}"
+      font: "Inter Regular"
+      size: 28
+      position: [540, 530]
+      color: "#FFFFFFCC"
+      align: "center"
+    - content: "Link in bio →"
+      font: "Inter Bold"
+      size: 24
+      position: [540, 600]
+      color: "#C9A96E"
+      align: "center"
+  logo:
+    position: [500, 780]
+    size: [80, 80]
+    opacity: 0.9

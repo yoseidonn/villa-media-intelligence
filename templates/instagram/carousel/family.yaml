@@ -1,0 +1,58 @@
+# Family-Friendly Villa Carousel Template
+
+name: "Family Gateway"
+format: "1080x1080"
+slides: 10
+
+slide_1:
+  layout: "full_bleed"
+  image_position: "center"
+  overlay: "gradient_bottom"
+  text_elements:
+    - content: "{villa_name}"
+      font: "Playfair Display Bold"
+      size: 44
+      position: [60, 880]
+      color: "#FFFFFF"
+    - content: "Perfect for Families"
+      font: "Inter Regular"
+      size: 22
+      position: [60, 930]
+      color: "#FFFFFFCC"
+  logo:
+    position: [980, 60]
+    size: [80, 80]
+    opacity: 0.9
+
+slide_2_9:
+  layout: "image_dominant"
+  image_position: "cover"
+  text_elements:
+    - content: "{feature_name}"
+      font: "Inter SemiBold"
+      size: 26
+      position: [40, 960]
+      color: "#FFFFFF"
+
+slide_10:
+  layout: "cta_centered"
+  background: "brand_gradient"
+  text_elements:
+    - content: "Family Memories Start Here"
+      font: "Playfair Display Bold"
+      size: 44
+      position: [540, 460]
+      color: "#FFFFFF"
+      align: "center"
+    - content: "{villa_name}"
+      font: "Inter Regular"
+      size: 26
+      position: [540, 520]
+      color: "#FFFFFFCC"
+      align: "center"
+    - content: "Book Your Family Escape →"
+      font: "Inter Bold"
+      size: 24
+      position: [540, 590]
+      color: "#C9A96E"
+      align: "center"

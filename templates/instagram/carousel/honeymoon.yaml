@@ -1,0 +1,59 @@
+# Honeymoon Villa Carousel Template
+# Romantic, intimate, warm tones
+
+name: "Honeymoon Bliss"
+format: "1080x1080"
+slides: 10
+
+slide_1:
+  layout: "full_bleed"
+  image_position: "center"
+  overlay: "gradient_bottom"
+  text_elements:
+    - content: "{villa_name}"
+      font: "Playfair Display Bold"
+      size: 44
+      position: [60, 880]
+      color: "#FFFFFF"
+    - content: "Your Romantic Escape"
+      font: "Inter Regular"
+      size: 22
+      position: [60, 935]
+      color: "#FFFFFFCC"
+  logo:
+    position: [980, 60]
+    size: [80, 80]
+    opacity: 0.9
+
+slide_2_9:
+  layout: "image_dominant"
+  image_position: "cover"
+  text_elements:
+    - content: "{feature_name}"
+      font: "Inter SemiBold"
+      size: 26
+      position: [40, 960]
+      color: "#FFFFFF"
+
+slide_10:
+  layout: "cta_centered"
+  background: "brand_gradient"
+  text_elements:
+    - content: "Begin Your Story"
+      font: "Playfair Display Bold"
+      size: 52
+      position: [540, 460]
+      color: "#FFFFFF"
+      align: "center"
+    - content: "{villa_name}"
+      font: "Inter Regular"
+      size: 26
+      position: [540, 525]
+      color: "#FFFFFFCC"
+      align: "center"
+    - content: "Reserve Now →"
+      font: "Inter Bold"
+      size: 24
+      position: [540, 600]
+      color: "#C9A96E"
+      align: "center"
